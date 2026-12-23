@@ -4,22 +4,22 @@ Windows 11 x64向けの、日本語・英語で使えるYouTube・Twitch保存�
 
 ## ダウンロード
 
-最新の **v2.0.0** は2026-11-23に初回公開し、2026-11-24に配布ファイルを更新しました（日本時間）。[v2.0.0のダウンロードページ](https://github.com/legion-edge/simple-media-downloader-releases/releases/tag/v2.0.0)から次の2ファイルを配布します。変更内容は[v2.0.0のリリースノート](RELEASE_NOTES_2.0.0.md)を確認してください。
+最新の **v2.1.0** は2026-12-24に公開しました（日本時間）。[v2.1.0のダウンロードページ](https://github.com/legion-edge/simple-media-downloader-releases/releases/tag/v2.1.0)から次の2ファイルを配布します。変更内容は[v2.1.0のリリースノート](RELEASE_NOTES_2.1.0.md)を確認してください。
 
 | ファイル | サイズ（bytes） | SHA256 |
 | --- | ---: | --- |
-| [Simple.Media.Downloader_2.0.0_x64-setup.exe](https://github.com/legion-edge/simple-media-downloader-releases/releases/download/v2.0.0/Simple.Media.Downloader_2.0.0_x64-setup.exe) | 107833581 | `8a5303656177751f1cb562ad5d675d429462319442b50a38bbc79f02d414cccb` |
-| [distribution-manifest.json](https://github.com/legion-edge/simple-media-downloader-releases/releases/download/v2.0.0/distribution-manifest.json) | 8290 | `f8338c82c8ddfb5b07379c4a514869a21c366bb776e1c05c8d7181fbe5a5385d` |
+| [Simple.Media.Downloader_2.1.0_x64-setup.exe](https://github.com/legion-edge/simple-media-downloader-releases/releases/download/v2.1.0/Simple.Media.Downloader_2.1.0_x64-setup.exe) | 107863503 | `a946a99f8f767e01337cc6c30043300bd0ad0898417b6216809e176a55398ab4` |
+| [distribution-manifest.json](https://github.com/legion-edge/simple-media-downloader-releases/releases/download/v2.1.0/distribution-manifest.json) | 5204 | `ddd4479779003c8b59859a77b07efafd80d57b8c09ce1f184f2e0d5006589a87` |
 
-manifestにあるinstaller名は`Simple Media Downloader_2.0.0_x64-setup.exe`です。公開assetには空白を含まない名前を使いますが、内容・サイズ・SHA256は同じです。manifestのcommitは非公開本体のビルド元`b9670b706217e210d86f4e88ea2ba8e63d4773ac`です。
+manifestにあるinstaller名は`Simple Media Downloader_2.1.0_x64-setup.exe`です。公開assetには空白を含まない名前を使いますが、内容・サイズ・SHA256は同じです。manifestのcommitは非公開本体のビルド元`7958734f8b28271fffb65ac6ef3db17aac3d8fe8`です。
 
-最新main `b9670b706217e210d86f4e88ea2ba8e63d4773ac` から、同じバージョンのv2.0.0を再作成しました。仮Proが有効なとき、プレイリストとライブ録画に有効期限を表示します。開発用の案内が出る問題を修正しました。すでにv2.0.0をお使いの場合も、修正を反映するにはインストーラーを再取得して実行してください。同じバージョンのため、アプリ内の新版通知には表示されません。
+履歴からの保存済みファイル削除、登録チャンネルの表示名変更、動画・音声の保存先分離、URL貼り付け時の候補自動追加設定などを追加しました。
 
 `components-`で始まるReleaseはアプリ内の部品更新用です。GitHubが自動表示する「Source code」archiveにinstallerは含まれません。必ず上記のsetup exeを使ってください。
 
 ## FreeとPro
 
-v2.0.0はFreeとProで同じアプリを使います。購入ライセンスがなくてもFree機能を利用できます。購入後は、設定の「Pro」でライセンスキーを入力して有効化します。
+v2.1.0はFreeとProで同じアプリを使います。購入ライセンスがなくてもFree機能を利用できます。購入後は、設定の「Pro」でライセンスキーを入力して有効化します。
 
 BOOTHで購入し、仮コードの案内を受け取った方は、正式キーを待つ間は、設定の「BOOTH 仮コード」から仮Proを有効にできます。有効期間は引換から72時間です。正式キーが届いたら「BOOTH」を選んで認証してください。
 
@@ -43,7 +43,7 @@ BOOTHで購入し、仮コードの案内を受け取った方は、正式キー
 ダウンロード後はPowerShellでSHA256を確認できます。
 
 ```powershell
-Get-FileHash -LiteralPath '.\Simple.Media.Downloader_2.0.0_x64-setup.exe' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\Simple.Media.Downloader_2.1.0_x64-setup.exe' -Algorithm SHA256
 Get-FileHash -LiteralPath '.\distribution-manifest.json' -Algorithm SHA256
 ```
 
@@ -60,7 +60,7 @@ Get-FileHash -LiteralPath '.\distribution-manifest.json' -Algorithm SHA256
 
 1. スタートメニューから「Simple Media Downloader」を起動します。
 2. 保存先を選び、対象URLを追加します。
-3. MP4／MP3と画質・音質を確認して保存を開始します。
+3. 動画（MP4）／音声（MP3）と画質・音質を確認して保存を開始します。
 4. 完了後は履歴から保存先を開いて確認します。
 
 同じURLは同時に1件だけ処理し、失敗した項目は個別に再試行できます。設定と最新100件の履歴は次回起動後も保持します。
@@ -69,7 +69,7 @@ Get-FileHash -LiteralPath '.\distribution-manifest.json' -Algorithm SHA256
 
 本体の更新確認はこのリポジトリの正式な`vX.Y.Z` Releaseだけを対象にします。取得・インストールは手動で、自動更新や無人更新は行いません。
 
-現在の部品構成 `win-x64-20261123-1` は1.2.1／1.3.0／1.4.0／1.5.0／2.0.0に対応します。
+現在の部品構成 `win-x64-20261224-1` は1.2.1／1.3.0／1.4.0／1.5.0／2.0.0／2.1.0に対応します。
 
 部品更新は別の仕組みです。署名済みmanifestを固定公開鍵で検証し、yt-dlp、Deno、FFmpegなどを更新します。途中で失敗した場合は以前の正常構成または同等構成へ戻します。
 
@@ -93,6 +93,7 @@ Free機能は無料で利用できます。Pro機能には正規に発行され�
 
 ## 過去の公開
 
+- [v2.0.0 Release](https://github.com/legion-edge/simple-media-downloader-releases/releases/tag/v2.0.0)
 - [v1.5.0 Release](https://github.com/legion-edge/simple-media-downloader-releases/releases/tag/v1.5.0)
 - [v1.4.0 Release](https://github.com/legion-edge/simple-media-downloader-releases/releases/tag/v1.4.0)
 - [v1.3.0 Release](https://github.com/legion-edge/simple-media-downloader-releases/releases/tag/v1.3.0)
